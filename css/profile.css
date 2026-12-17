@@ -465,3 +465,99 @@ button {
         font-size: 14px;
     }
 }
+/* ==========================================================================
+   2026/12 更新：自己紹介文・Strength
+   ========================================================================== */
+.profile-lead {
+    margin-top: 28px;
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: .03em;
+    max-width: 34em;
+}
+
+.strength {
+    padding: 60px var(--gutter) 40px;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.strength h2 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin-bottom: 40px;
+}
+
+.strength-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    counter-reset: st;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+}
+
+.strength-list li {
+    counter-increment: st;
+}
+
+.strength-list li::before {
+    content: counter(st, decimal-leading-zero);
+    display: block;
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.strength-list h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.strength-list p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+}
+
+.strength-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 56px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.strength-stats b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.strength-stats b small {
+    font-size: 16px;
+    margin-left: 4px;
+}
+
+.strength-stats span {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+}
+
+.strength-stats a:hover b {
+    color: var(--accent);
+}
+
+@media (max-width: 760px) {
+    .strength-list,
+    .strength-stats {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}

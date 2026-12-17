@@ -658,11 +658,11 @@ button {
 }
 
 .ph2::before {
-  background-image: url("../images/homeworkweb.png");
+  background-image: url("../images/works/fj_web_sp.jpg");
 }
 
 .ph3::before {
-  background-image: url("../images/homeworkuiux.png");
+  background-image: url("../images/works/hc_phonekv.png");
 }
 
 .ph4::before {

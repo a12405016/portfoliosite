@@ -769,3 +769,27 @@ button {
         margin-top: -8px;
     }
 }
+/* ==========================================================================
+   2026/12 更新：スキルアイコンの大きさをそろえる
+   ========================================================================== */
+.skill-chip .skill-icon {
+    width: 104px;
+    height: 104px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+@media (max-width: 1180px) {
+    .skill-chip .skill-icon {
+        width: 88px;
+        height: 88px;
+    }
+}
+
+@media (max-width: 560px) {
+    .skill-chip .skill-icon {
+        width: 64px;
+        height: 64px;
+    }
+}

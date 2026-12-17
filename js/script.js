@@ -96,18 +96,44 @@ document.addEventListener("DOMContentLoaded", () => {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
+  // ---- タップ・クリック（またはキー入力）でスキップ ----
+  var done = false;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function close(delay) {
+    loading.classList.add('dissolve');
+    document.body.classList.remove('is-loading');
+    later(function () {
+      loading.style.display = 'none';
+      loading.dispatchEvent(new CustomEvent('loading:complete', { bubbles: true }));
+    }, delay);
+  }
+
+  function skip() {
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    timers = [];
+    loading.style.transitionDuration = '.3s';
+    close(300);
+  }
+  loading.style.cursor = 'pointer';
+  loading.addEventListener('pointerdown', skip);
+  document.addEventListener('keydown', function onKey() {
+    document.removeEventListener('keydown', onKey);
+    skip();
+  });
+
   function finish() {
+    if (done) return;
     // ① 少し間を置いてアイコンが右下から勢いよく登場、中心を通り過ぎてバウンドしながら収まる
-    setTimeout(function () {
+    later(function () {
       icon.classList.add('enter');
       // ② アイコンが収まってからリング全体をディゾルブして本文へ
-      setTimeout(function () {
-        loading.classList.add('dissolve');
-        document.body.classList.remove('is-loading');
-        setTimeout(function () {
-          loading.style.display = 'none';
-          loading.dispatchEvent(new CustomEvent('loading:complete', { bubbles: true }));
-        }, 900);
+      later(function () {
+        done = true;
+        close(900);
       }, 850);
     }, 150);
   }
@@ -121,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   var start = null;
   function step(ts) {
+    if (done) return;
     if (!start) start = ts;
     var elapsed = ts - start;
     var t = Math.min(elapsed / DURATION, 1);
